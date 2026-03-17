@@ -13,6 +13,7 @@ export function megjelenit(
 
 
 export function tablazatMegjelenito(SAKKLISTA, tablazatElem){
+    tablazatElem.innerHTML = "";
     for (let i = 0; i < SAKKLISTA.length; i++) {
         megjelenit(SAKKLISTA[i],tablazatElem);
     }
