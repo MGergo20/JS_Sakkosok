@@ -36,29 +36,32 @@ export const OSZLOPOK = {
   g: 7,
   h: 8,
 };
-export function sakkSzamolas() {
-  let pozicio1Elem = document.querySelector("#pozicio1");
-  let pozicio2Elem = document.querySelector("#pozicio2");
-  let OKElem = document.querySelector("#OK");
+export function sakkSzamolas(pozicio1Elem, pozicio2Elem) {
   OKElem.addEventListener("click", function () {
     let elsoOszlop = pozicio1Elem.value[0];
     let elsoErtek = pozicio1Elem.value[1];
     let masodiOszlop = pozicio2Elem.value[0];
     let masodikErtek = pozicio2Elem.value[1];
-    if (elsoOszlop === masodiOszlop) {
+    let eredmeny = utesEllenorzes(elsoOszlop, elsoErtek, masodiOszlop, masodikErtek);
+    if(eredmeny === true){
+      console.log("Ütik egymást!")
+    }
+  });
+}
+export function utesEllenorzes(elsoOszlop, elsoErtek, masodiOszlop, masodikErtek) {
+  if (elsoOszlop === masodiOszlop) {
       console.log(elsoOszlop, masodiOszlop);
-      alert("Ütik egymást a VEZÉREK egy oszlopban!");
+      return true;
     } else if (elsoErtek === masodikErtek) {
       console.log(elsoErtek, masodikErtek);
-      alert("Ütik egymást a VEZÉREK egy sorban!");
+      return true
     } else if (
       Math.abs(OSZLOPOK[elsoOszlop] - OSZLOPOK[masodiOszlop]) ===
       Math.abs(elsoErtek - masodikErtek)
     ) {
-      console.log(elsoOszlop,elsoErtek,masodiOszlop, masodikErtek);
-      alert("Ütik egymást a VEZÉREK átlóban!");
+      console.log(elsoOszlop, elsoErtek, masodiOszlop, masodikErtek);
+      return true
     } else {
-      alert("Egy jó értéket adtál!");
+      return false
     }
-  });
 }
