@@ -28,13 +28,30 @@ function sakkTesztesetek() {
       szoveg: "Ütik egymást egy oszlopban",
     },
     {
+      elso: "b",
+      elsoErtek: 2,
+      masodik: "a",
+      masodikErtek: 1,
+      vart: true,
+      szoveg: "Ütik egymást átlóban",
+    },
+    {
       elso: "a",
       elsoErtek: 1,
       masodik: "e",
       masodikErtek: 8,
       vart: false,
-      szoveg: "Rendben volt a futás",
+      szoveg: "Nem ütik egymást!",
     },
+    {
+      elso: "b",
+      elsoErtek: 2,
+      masodik: "b",
+      masodikErtek: 2,
+      vart: true,
+      szoveg: "Ütik egymást egy sorban fordítottan",
+    },
+    
   ];
 
   for (let index = 0; index < tesztEsetek.length; index++) {
